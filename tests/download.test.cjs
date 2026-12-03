@@ -43,3 +43,15 @@ test('pilihan browser rapi dengan metadata setara dan petunjuk Firefox dilipat t
     assert.match(help,/<ol[\s>]/);assert.match(help,/Belum ditandatangani Mozilla/);
     assert.match(html,/id="kppnFirefoxDownload"[^>]*aria-describedby="firefoxCompatibilityNote"/);
 });
+
+test('tombol panduan di footer mengunduh PDF panduan yang nyata', () => {
+    const guide = 'Panduan-C3-dan-Validator-Caput.pdf';
+    const anchor = html.match(/<a\b[^>]*id="guideDownload"[^>]*>[\s\S]*?<\/a>/)?.[0];
+    assert.ok(anchor, 'Tombol panduan harus ada');
+    assert.ok(anchor.includes(`href="downloads/${guide}"`)); assert.ok(anchor.includes(`download="${guide}"`));
+    assert.match(anchor, /Panduan/);
+    assert.match(html, /<footer\b[^>]*>[\s\S]*?id="guideDownload"[\s\S]*?id="kppnExtensionDownload"[\s\S]*?<\/footer>/);
+    const data = fs.readFileSync(path.join(root, 'downloads', guide));
+    assert.equal(data.subarray(0, 5).toString('latin1'), '%PDF-');
+    assert.ok(data.length > 50000 && data.length < 5000000, 'Ukuran PDF wajar');
+});

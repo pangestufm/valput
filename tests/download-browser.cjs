@@ -58,7 +58,7 @@ const server=http.createServer((req,res)=>{
                 await link.press('Enter');
             }
         }
-        for(const [id,name] of [['kppnChromeDownload',file],['kppnFirefoxDownload','C3-Persetujuan-Caput-Firefox-v0.1.4.zip']]){
+        for(const [id,name] of [['kppnChromeDownload',file],['kppnFirefoxDownload','C3-Persetujuan-Caput-Firefox-v0.1.4.zip'],['guideDownload','Panduan-C3-dan-Validator-Caput.pdf']]){
             const event=page.waitForEvent('download');await page.locator('#'+id).click();const download=await event;
             assert.equal(download.suggestedFilename(),name);assert.equal(await download.failure(),null);
             assert.equal(hash(fs.readFileSync(await download.path())),hash(fs.readFileSync(path.join(root,'downloads',name))));
@@ -69,6 +69,6 @@ const server=http.createServer((req,res)=>{
         await page.locator('#excelFileInput').setInputFiles(path.join(root,'.qa/format-salah.xlsx'));await page.locator('#processButton').click();
         await page.waitForFunction(()=>document.getElementById('uploadNotification').textContent.includes('format salah'));
         assert.deepEqual(errors,[]);
-        console.log('PASS: layout hero/header/upload identik; 390/768/1440 light/dark, disclosure closed/open tanpa overflow; Enter/Space/Tab dan kontras; kedua ZIP hash cocok; upload-validasi-export dan notif format salah; tanpa pageerror.');
+        console.log('PASS: layout hero/header/upload identik; 390/768/1440 light/dark, disclosure closed/open tanpa overflow; Enter/Space/Tab dan kontras; kedua ZIP dan PDF panduan hash cocok; upload-validasi-export dan notif format salah; tanpa pageerror.');
     }finally{await browser.close();server.close();}
 })().catch(e=>{console.error(e);server.close();process.exitCode=1;});

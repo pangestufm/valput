@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Panduan C3 dan Validator Caput</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Sumber PDF panduan. Jalankan docs/panduan/build.cjs untuk memperbarui gambar dan downloads/Panduan-C3-dan-Validator-Caput.pdf. -->
+<style>
+    @page { size: A4; margin: 16mm 16mm 18mm; }
+    :root {
+        --ink: #10151c; --muted: #4f5866; --accent: #1a56b8; --line: #dfe3ea;
+        --raised: #f2f5f9; --warn-bg: #fff4e0; --warn-ink: #7a4a00; --red: #b3261e;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif; font-size: 10.5pt; line-height: 1.55; color: var(--ink); }
+    h1, h2, h3 { line-height: 1.15; margin: 0; letter-spacing: -0.01em; }
+    h1 { font-size: 30pt; font-weight: 800; letter-spacing: -0.03em; }
+    h2 { font-size: 17pt; font-weight: 800; margin: 0 0 4mm; }
+    h3 { font-size: 12pt; font-weight: 700; margin: 6mm 0 2mm; break-after: avoid; }
+    p { margin: 0 0 2.5mm; }
+    b, strong { font-weight: 700; }
+    code { font-family: Consolas, 'Courier New', monospace; font-size: 9.5pt; background: var(--raised); padding: 0 3px; border-radius: 3px; }
+
+    .cover { display: grid; grid-template-columns: 1fr 52mm; gap: 6mm; align-items: end; padding-bottom: 5mm; margin-bottom: 6mm; border-bottom: 2px solid var(--ink); }
+    .cover .lead { font-size: 12pt; margin-top: 3mm; max-width: 120mm; }
+    .cover .meta { font-size: 9pt; color: var(--muted); margin-top: 3mm; }
+    .cover svg { width: 52mm; height: auto; display: block; }
+
+    .parts { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; margin-bottom: 7mm; }
+    .part { background: var(--raised); border-radius: 6px; padding: 3.5mm 4mm; }
+    .part b { display: block; font-size: 11pt; }
+    .part span { font-size: 9.5pt; color: var(--muted); }
+
+    .section-label { display: inline-block; font-weight: 700; font-size: 9.5pt; color: #fff; background: var(--accent); border-radius: 4px; padding: 0.5mm 2.5mm; margin-bottom: 2mm; }
+    .new-page { break-before: page; }
+    .keep { break-inside: avoid; }
+
+    ol.steps { margin: 0 0 3mm; padding: 0; list-style: none; counter-reset: step; }
+    ol.steps > li { counter-increment: step; position: relative; padding-left: 9mm; margin-bottom: 2.2mm; break-inside: avoid; }
+    ol.steps > li::before {
+        content: counter(step); position: absolute; left: 0; top: 0.2mm; width: 6mm; height: 6mm; border-radius: 50%;
+        background: var(--ink); color: #fff; font-weight: 700; font-size: 9pt; display: flex; align-items: center; justify-content: center;
+    }
+    ul.plain { margin: 0 0 3mm; padding-left: 5mm; }
+    ul.plain li { margin-bottom: 1.2mm; }
+
+    .ui { font-weight: 700; color: var(--accent); }
+    figure { margin: 2mm 0 4mm; break-inside: avoid; }
+    figure img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; }
+    figcaption { font-size: 8.5pt; color: var(--muted); margin-top: 1.5mm; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; align-items: start; }
+    .popup-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 5mm; }
+
+    table { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin: 1mm 0 4mm; break-inside: avoid; }
+    th { text-align: left; font-weight: 700; padding: 2mm 2.5mm; background: var(--raised); }
+    td { padding: 2mm 2.5mm; border-bottom: 1px solid var(--line); vertical-align: top; }
+
+    .box { border-radius: 6px; padding: 3.5mm 4.5mm; margin: 2mm 0 4mm; break-inside: avoid; }
+    .box.warn { background: var(--warn-bg); color: var(--warn-ink); }
+    .box.warn strong { color: var(--warn-ink); }
+    .box.info { background: var(--raised); }
+    .box p:last-child, .box ul:last-child { margin-bottom: 0; }
+    .box ul { margin: 1.5mm 0 0; padding-left: 5mm; }
+    .box li { margin-bottom: 1mm; }
+    .msg { font-weight: 600; color: var(--red); }
+</style>
+</head>
+<body>
+
+<header class="cover">
+    <div>
+        <h1>Panduan C3</h1>
+        <p class="lead">Cara memeriksa kertas kerja capaian output dengan Cepat Cek Caput, dan khusus KPPN, cara memasang serta memakai ekstensi Validator Caput.</p>
+        <p class="meta">Aplikasi: caput079.netlify.app · Ekstensi Validator Caput v0.1.4 · Versi panduan Desember 2026 · KPPN Sintang</p>
+    </div>
+    <svg viewBox="0 120 740 440" aria-hidden="true">
+        <path d="M252 216 C230 178 252 140 282 160 C282 118 326 108 338 150 C358 120 396 138 384 180 C398 194 388 214 366 216 Z" fill="#d9342b" stroke="#10151c" stroke-width="7" stroke-linejoin="round"/>
+        <path d="M64 600 C58 372 150 196 306 192 C462 188 556 352 552 600 Z" fill="#fff"/>
+        <path d="M478 318 C526 392 546 486 548 600 L476 600 C494 500 492 404 478 318 Z" fill="#e3e8ef"/>
+        <path d="M64 600 C58 372 150 196 306 192 C462 188 556 352 552 600" fill="none" stroke="#10151c" stroke-width="7" stroke-linecap="round"/>
+        <ellipse cx="212" cy="374" rx="24" ry="13" fill="#f7b4ad"/><ellipse cx="402" cy="374" rx="24" ry="13" fill="#f7b4ad"/>
+        <ellipse cx="248" cy="318" rx="15" ry="26" fill="#10151c"/><circle cx="253" cy="308" r="5" fill="#fff"/>
+        <ellipse cx="366" cy="318" rx="15" ry="26" fill="#10151c"/><circle cx="371" cy="308" r="5" fill="#fff"/>
+        <ellipse cx="307" cy="380" rx="20" ry="13" fill="#7a1f1a"/>
+        <path d="M284 374 Q307 412 330 374 Q307 382 284 374 Z" fill="#e38a12" stroke="#10151c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M300 396 C292 414 298 438 310 434 C320 428 318 408 314 396 Z" fill="#d9342b" stroke="#10151c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M274 364 Q307 334 340 364 Q307 378 274 364 Z" fill="#f4a51c" stroke="#10151c" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M538 446 C548 392 600 344 668 338 C708 334 726 360 702 380 C718 386 712 412 684 414 C694 428 676 446 646 442 C610 452 572 456 538 446 Z" fill="#fff" stroke="#10151c" stroke-width="7" stroke-linejoin="round"/>
+    </svg>
+</header>
+
+<div class="parts">
+    <div class="part"><b>A. Memakai C3</b><span>Untuk semua pengguna: unggah Excel, baca hasil, salin pesan, ekspor.</span></div>
+    <div class="part"><b>B. Validator Caput</b><span>Khusus KPPN: pasang ekstensi di Chrome, Edge, atau Firefox, lalu setujui atau konfirmasi di MyIntress.</span></div>
+</div>
+
+<span class="section-label">Bagian A · semua pengguna</span>
+<h2>Memakai C3</h2>
+
+<h3>Yang perlu disiapkan</h3>
+<ul class="plain">
+    <li>File Excel <b>detail kertas kerja capaian output</b> (<code>.xlsx</code> atau <code>.xls</code>). Jangan diubah ke CSV dan jangan menggeser kolomnya.</li>
+    <li>Komputer dengan browser dan koneksi internet.</li>
+</ul>
+
+<h3>Langkah pemeriksaan</h3>
+<div class="two">
+    <ol class="steps">
+        <li>Buka <b>caput079.netlify.app</b>. Halaman selalu dimulai dari sapaan ayam C3. Scroll ke bawah, atau klik tulisan <span class="ui">scroll</span>, sampai bagian aplikasi.</li>
+        <li>Klik <span class="ui">Pilih File Excel</span>, lalu pilih file kertas kerja. Nama file muncul di sebelahnya.</li>
+        <li>Klik <span class="ui">Validasi Sekarang</span> dan tunggu hasilnya muncul.</li>
+    </ol>
+    <figure>
+        <img src="img/c3-landing.png" alt="Halaman pembuka C3 dengan ayam yang menyapa dan petunjuk scroll">
+        <figcaption>Halaman pembuka. Aplikasi ada di bawahnya.</figcaption>
+    </figure>
+</div>
+<figure>
+    <img src="img/c3-unggah.png" alt="Bagian unggah C3 dengan tombol Pilih File Excel dan Validasi Sekarang">
+    <figcaption>Bagian unggah: pilih file, lalu Validasi Sekarang.</figcaption>
+</figure>
+
+<h3>Membaca hasil</h3>
+<ol class="steps" start="4">
+    <li>Lihat ringkasan di atas: <b>Total Data Diperiksa</b>, <b>Data Valid</b>, dan <b>Perlu Perbaikan</b>.</li>
+    <li>Di tabel, baris berlatar merah muda berstatus <b>Perbaikan</b>. Alasannya tertulis di bawah status, dan kolom <b>Rekomendasi</b> berisi angka yang perlu diisi.</li>
+</ol>
+<figure>
+    <img src="img/c3-hasil.png" alt="Ringkasan hasil validasi dan tabel dengan baris berstatus Perbaikan">
+    <figcaption>Contoh hasil dengan data uji. Baris merah muda perlu diperbaiki satker.</figcaption>
+</figure>
+
+<table>
+    <thead><tr><th style="width:24%">Yang dicek</th><th>Kapan perlu perbaikan</th><th style="width:30%">Saran C3</th></tr></thead>
+    <tbody>
+        <tr><td>PCRO s.d. bulan ini</td><td>Lebih kecil dari target, yaitu nilai terbesar antara persentase belanja dan TPCRO (minimal 0,01% jika salah satunya 0).</td><td>Isi PCRO bulan ini minimal sekian persen.</td></tr>
+        <tr><td>RVRO sudah sama dengan target</td><td>RVRO s.d. bulan ini sudah sama dengan target, tetapi PCRO belum 100%.</td><td>PCRO wajib 100%.</td></tr>
+        <tr><td>Kode Keterangan</td><td>Terisi 99.</td><td>Ganti dengan kode selain 99.</td></tr>
+    </tbody>
+</table>
+<p>Untuk RO yang sebelumnya sudah 100% lalu dikoreksi turun, C3 bisa memberi dua pilihan: <b>Opsi 1</b> lewat PCRO atau <b>Opsi 2</b> lewat RVRO. Pilih salah satu saja.</p>
+
+<h3>Mengirim pesan dan menyimpan hasil</h3>
+<ol class="steps" start="6">
+    <li>Di bagian <b>Summary</b>, setiap satker yang perlu perbaikan punya pesan siap kirim. Klik <span class="ui">Salin Pesan</span>, lalu tempel (Ctrl+V) di WhatsApp atau kanal komunikasi yang biasa dipakai.</li>
+    <li>Klik <span class="ui">Export Hasil ke Excel</span> untuk arsip. File <code>Hasil_Validasi_….xlsx</code> berisi sheet <b>Hasil Validasi</b> (semua baris, alasan, dan rekomendasi) dan <b>Ringkasan</b>.</li>
+</ol>
+<figure>
+    <img src="img/c3-pesan.png" alt="Kartu pesan untuk satker dengan tombol Salin Pesan dan tombol Export Hasil ke Excel">
+    <figcaption>Pesan untuk satker dan tombol ekspor.</figcaption>
+</figure>
+
+<h3>Kalau muncul pesan</h3>
+<table>
+    <thead><tr><th style="width:46%">Pesan</th><th>Yang perlu dilakukan</th></tr></thead>
+    <tbody>
+        <tr><td class="msg">format salah, pastikan file excel diambil dari detail kertas kerja capaian output</td><td>File bukan kertas kerja capaian output, kolomnya sudah diubah, atau berupa CSV yang diganti namanya. Ambil ulang file aslinya.</td></tr>
+        <tr><td class="msg">File Excel tidak memiliki baris data capaian output.</td><td>Format benar tetapi tidak ada baris data. Periksa pilihan satker atau periode saat mengambil file.</td></tr>
+        <tr><td class="msg">Silakan pilih file Excel (.xlsx atau .xls) terlebih dahulu!</td><td>Belum ada file yang dipilih. Klik Pilih File Excel dulu.</td></tr>
+        <tr><td class="msg">Pembaca Excel belum tersedia. Periksa koneksi internet lalu muat ulang halaman.</td><td>Periksa internet, lalu tekan F5.</td></tr>
+    </tbody>
+</table>
+<div class="box info"><p>File Excel diproses di browser Anda sendiri dan tidak diunggah ke server C3.</p></div>
+
+<section class="new-page">
+<span class="section-label">Bagian B · khusus KPPN</span>
+<h2>Validator Caput</h2>
+<p>Validator Caput adalah ekstensi browser untuk halaman <b>Detail Kertas Kerja Capaian RO</b> di MyIntress. Ekstensi ini menjalankan klik yang sama seperti cara manual: <b>Setuju lalu Kirim</b> pada baris bertanda X (mode Validasi), atau mengisi konfirmasi <b>terkonfirmasi</b> dengan catatan <b>sesuai</b> (mode Konfirmasi). Keputusan tetap di tangan Anda.</p>
+
+<div class="box warn">
+    <p><strong>Aturan penting sebelum memakai</strong></p>
+    <ul>
+        <li>Pakai hanya jika hasil C3 untuk satker, periode, dan tahun yang sama sudah <b>valid semua</b>. Masih ada Perbaikan? Jangan mulai.</li>
+        <li>Selama proses berjalan, jangan mengganti filter, satker, periode, atau tahun, dan jangan menutup tab MyIntress.</li>
+        <li>Login dan MFA tetap Anda lakukan sendiri.</li>
+        <li>Tombol <b>Berhenti</b> hanya menghentikan langkah berikutnya. Yang sudah terkirim tidak dibatalkan.</li>
+        <li>Ekstensi ini bukan aplikasi resmi MyIntress. Gunakan sesuai kewenangan.</li>
+    </ul>
+</div>
+
+<h3>Mengunduh</h3>
+<div class="two">
+    <p>Di bagian paling bawah aplikasi C3, klik <span class="ui">Khusus KPPN - Validator Caput</span>, lalu pilih <b>Chrome / Edge</b> atau <b>Mozilla Firefox</b>. File yang terunduh berupa ZIP.</p>
+    <figure>
+        <img src="img/c3-unduh-ekstensi.png" alt="Pilihan unduhan ekstensi untuk Chrome atau Edge dan Mozilla Firefox">
+        <figcaption>Pilihan unduhan di bagian bawah C3.</figcaption>
+    </figure>
+</div>
+
+<h3>Memasang di Chrome atau Edge (sekali saja)</h3>
+<ol class="steps">
+    <li>Ekstrak ZIP ke folder tetap, misalnya <code>Dokumen\Validator Caput</code>. Jangan hapus atau pindahkan folder ini setelah dipasang.</li>
+    <li>Buka <code>chrome://extensions</code> di Chrome atau <code>edge://extensions</code> di Edge.</li>
+    <li>Aktifkan <b>Developer mode</b> (Mode pengembang).</li>
+    <li>Klik <b>Load unpacked</b> (Muat yang belum dikemas), lalu pilih folder yang berisi <code>manifest.json</code>.</li>
+    <li>Sematkan ikon ekstensi lewat tombol Extensions di toolbar, lalu refresh halaman MyIntress yang sudah terbuka.</li>
+</ol>
+
+<div class="keep">
+<h3>Memasang di Firefox (sementara)</h3>
+<ol class="steps">
+    <li>Pakai Firefox desktop versi 140 atau lebih baru, lalu ekstrak ZIP ke folder tetap.</li>
+    <li>Buka <code>about:debugging#/runtime/this-firefox</code>.</li>
+    <li>Klik <b>Load Temporary Add-on</b> (Muat Pengaya Sementara), lalu pilih <code>manifest.json</code> dari folder tadi.</li>
+    <li>Jika diminta, izinkan akses hanya untuk <code>myintress.kemenkeu.go.id</code>, lalu refresh tab MyIntress.</li>
+</ol>
+<p>Di Firefox, ekstensi hilang setiap kali browser ditutup. Ulangi langkah 2 sampai 4 setelah membuka Firefox lagi.</p>
+</div>
+</section>
+
+<section>
+<h3>Mode Validasi: menyetujui baris X</h3>
+<div class="popup-pair">
+    <ol class="steps">
+        <li>Selesaikan pemeriksaan di C3 sampai valid semua.</li>
+        <li>Di MyIntress, buka <b>Detail Kertas Kerja Capaian RO</b> dengan tahun, satker, periode, dan filter yang sama.</li>
+        <li>Klik ikon ekstensi C3. Pastikan <b>Satker</b>, <b>Periode</b>, dan <b>Tahun anggaran</b> di panel sudah benar.</li>
+        <li>Klik <span class="ui">Cek tanpa kirim</span>. Ini hanya menghitung baris di semua halaman tabel, tidak mengirim apa pun. Pastikan jumlahnya sesuai tabel.</li>
+        <li>Centang <b>C3 sudah valid semua</b>, lalu klik <span class="ui">Setujui seluruh baris X</span>.</li>
+        <li>Tunggu sampai statusnya <b>Selesai</b>. Panel boleh ditutup, tetapi tab MyIntress jangan.</li>
+    </ol>
+    <figure>
+        <img src="img/ekstensi-validasi.png" alt="Panel ekstensi Validator Caput pada mode Validasi">
+        <figcaption>Panel ekstensi, mode Validasi. Angka di gambar hanya contoh.</figcaption>
+    </figure>
+</div>
+
+<h3>Mode Konfirmasi: mengisi kolom Terkonfirmasi</h3>
+<div class="popup-pair">
+    <ol class="steps">
+        <li>Klik tombol <span class="ui">Konfirmasi</span> di bagian atas panel.</li>
+        <li>Klik <span class="ui">Cek tanpa kirim</span> untuk melihat baris yang belum terkonfirmasi.</li>
+        <li>Centang pernyataan, lalu klik <span class="ui">Konfirmasi - Setuju</span>.</li>
+        <li>Baris yang sudah <b>terkonfirmasi</b> dilewati. Baris lain diisi Status Terkonfirmasi <b>terkonfirmasi</b> dengan catatan <b>sesuai</b>, lalu dikirim satu per satu.</li>
+    </ol>
+    <figure>
+        <img src="img/ekstensi-konfirmasi.png" alt="Panel ekstensi Validator Caput pada mode Konfirmasi">
+        <figcaption>Mode Konfirmasi. Mode tidak bisa diganti sampai antrean selesai.</figcaption>
+    </figure>
+</div>
+
+<h3>Kalau proses dijeda atau terhenti</h3>
+<ul class="plain">
+    <li><b>Sesi login habis atau tabel kembali ke form filter:</b> login sendiri, buka lagi detail dengan filter yang sama, centang pernyataan, lalu klik <span class="ui">Lanjutkan</span> di bagian <b>Detail pekerjaan &amp; bantuan</b>.</li>
+    <li><b>Hasil kiriman belum pasti:</b> ekstensi tidak mengirim ulang otomatis. Cek langsung barisnya di MyIntress sebelum mengulang.</li>
+    <li><b>Hasil Cek tanpa kirim tidak sesuai tabel</b> atau muncul pesan struktur tidak dikenal: berhenti, lalu kirim screenshot pesannya ke pengelola C3 di KPPN Sintang.</li>
+    <li><span class="ui">Simpan laporan</span> mengunduh catatan progres (JSON) yang berisi data pekerjaan. Simpan sesuai aturan internal.</li>
+</ul>
+
+<h3>Memperbarui ke versi baru</h3>
+<p>Unduh ZIP terbaru dari C3 dan ganti isi folder lama dengan isinya. Di Chrome atau Edge, buka halaman Extensions, klik <b>Reload</b> pada ekstensi C3, lalu refresh tab MyIntress. Versi di panel harus sama dengan versi ZIP. Di Firefox, muat ulang <code>manifest.json</code> dari folder baru.</p>
+
+<div class="box info">
+    <p><strong>Privasi.</strong> Ekstensi hanya bekerja di <code>myintress.kemenkeu.go.id</code>, tidak membaca kata sandi, token, atau cookie, dan tidak mengirim data ke C3 maupun server lain. Progres tersimpan di browser Anda sendiri.</p>
+</div>
+</section>
+
+</body>
+</html>
